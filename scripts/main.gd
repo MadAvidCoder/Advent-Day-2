@@ -15,6 +15,7 @@ var score = 0
 var game_over = false
 var can_restart = false
 
+var boing_wait = 0
 var boing = true
 
 @onready var player = $Player
@@ -40,11 +41,14 @@ func spawn_icicles(x: float) -> void:
 	var icicle = icicles_scene.instantiate()
 	icicle.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
 	icicle.scored.connect(_on_scored)
-	if randf() > 0.83 or boing:
+	if (randf() > 0.83 and boing_wait == 0) or boing:
 		boing = false
+		boing_wait = 5
 		var present = present_scene.instantiate()
 		icicle.add_child(present)
 		present.powerup.connect(player.on_power)
+	elif boing_wait > 0:
+		boing_wait -= 1
 
 	add_child(icicle)
 	icicle_list.append(icicle)
@@ -53,7 +57,7 @@ func _on_scored() -> void:
 	score += 1
 	score_label.text = str(score)
 
-func _on_player_died() -> void: #NEW
+func _on_player_died() -> void:
 	game_over = true
 	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
 	message_label.show()

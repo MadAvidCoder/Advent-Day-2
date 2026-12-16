@@ -121,3 +121,5 @@ theme_override_font_sizes/font_size = 32
 text = "Press Space to jump!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[connection signal="died" from="Player" to="." method="_on_player_died"]
