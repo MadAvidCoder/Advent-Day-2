@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://d3r2dthm3ipqa"]
 
 [ext_resource type="Texture2D" uid="uid://btopeeuo3b5wv" path="res://icon.svg" id="1_o5qli"]
+[ext_resource type="Script" uid="uid://cgyuih5bit5of" path="res://scripts/main.gd" id="1_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://c5phf23lbaujg" path="res://assets/blank.png" id="2_tefeu"]
 [ext_resource type="Texture2D" uid="uid://cw46kq16v8u1v" path="res://assets/edge.png" id="3_o6xl0"]
 [ext_resource type="Texture2D" uid="uid://cy7037fhaefhs" path="res://assets/tile-cloud.png" id="4_tipki"]
@@ -52,7 +53,8 @@ sources/2 = SubResource("TileSetAtlasSource_trceg")
 sources/3 = SubResource("TileSetAtlasSource_a8y0u")
 sources/4 = SubResource("TileSetAtlasSource_jkv2x")
 
-[node name="Node2D" type="Node2D" unique_id=749048733]
+[node name="Main" type="Node2D" unique_id=749048733]
+script = ExtResource("1_o6xl0")
 
 [node name="Boundaries" type="StaticBody2D" parent="." unique_id=495745945]
 
