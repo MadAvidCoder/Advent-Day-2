@@ -1,8 +1,10 @@
 # Flappy Santa
 
+<div align="center">
+
 ### [Play it here!](https://madavidcoder.itch.io/advent-day-2)
 
-<div align="center">
+---
 
 <div>
     <img alt="gift icon" src = assets/gift.png width="35px"/>
