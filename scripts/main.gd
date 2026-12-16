@@ -1,6 +1,7 @@
 extends Node2D
 
 const icicles_scene = preload("res://scenes/icicle.tscn")
+const present_scene = preload("res://scenes/present.tscn")
 
 const SPACING = 450.0
 const SPAWN_AHEAD = 1500.0
@@ -13,6 +14,8 @@ var icicle_list = []
 var score = 0
 var game_over = false
 var can_restart = false
+
+var boing = true
 
 @onready var player = $Player
 @onready var borders = $Boundaries
@@ -37,6 +40,11 @@ func spawn_icicles(x: float) -> void:
 	var icicle = icicles_scene.instantiate()
 	icicle.position = Vector2(x, randf_range(GAP_Y_MIN, GAP_Y_MAX))
 	icicle.scored.connect(_on_scored)
+	if randf() > 0.83 or boing:
+		boing = false
+		var present = present_scene.instantiate()
+		icicle.add_child(present)
+		present.powerup.connect(player.on_power)
 
 	add_child(icicle)
 	icicle_list.append(icicle)

@@ -20,3 +20,9 @@ shape = SubResource("RectangleShape2D_2cus8")
 offset = Vector2(300, 0)
 limit_top = 0
 limit_bottom = 640
+
+[node name="Timer" type="Timer" parent="." unique_id=1039684542]
+wait_time = 4.300000000000001
+one_shot = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
