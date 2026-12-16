@@ -13,6 +13,10 @@ config_version=5
 config/name="Advent Day 2 - Flappy Santa"
 run/main_scene="uid://d3r2dthm3ipqa"
 config/features=PackedStringArray("4.8", "GL Compatibility")
+boot_splash/bg_color=Color(0.22310299, 0.22310287, 0.22310284, 1)
+boot_splash/stretch_mode=0
+boot_splash/use_filter=false
+boot_splash/image="uid://c8v4umwvkghfv"
 config/icon="res://icon.svg"
 
 [display]
