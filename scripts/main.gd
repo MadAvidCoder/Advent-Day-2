@@ -3,7 +3,9 @@ extends Node2D
 const icicles_scene = preload("res://scenes/icicle.tscn")
 const present_scene = preload("res://scenes/present.tscn")
 
-const SPACING = 450.0
+const SPACING_MIN = 389.0
+const SPACING_MAX = 676.0
+
 const SPAWN_AHEAD = 1500.0
 const GAP_Y_MIN = 205.0
 const GAP_Y_MAX = 435.0
@@ -29,7 +31,7 @@ func _process(delta: float) -> void:
 	
 	while next_icicle_x < player.position.x + SPAWN_AHEAD:
 		spawn_icicles(next_icicle_x)
-		next_icicle_x += SPACING
+		next_icicle_x += randf_range(SPACING_MIN, SPACING_MAX)
 
 	if icicle_list.size() > 0 and icicle_list[0].position.x < player.position.x - 1000.0:
 		icicle_list.pop_front().queue_free()
@@ -59,7 +61,7 @@ func _on_scored() -> void:
 
 func _on_player_died() -> void:
 	game_over = true
-	message_label.text = "oh no, the reindeer are not impressed :(\npress space to try again"
+	message_label.text = "oh no, you lost all the presents :(\npress space to try again"
 	message_label.show()
 	await get_tree().create_timer(0.5).timeout
 	can_restart = true

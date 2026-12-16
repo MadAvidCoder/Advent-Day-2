@@ -55,7 +55,7 @@ sources/3 = SubResource("TileSetAtlasSource_a8y0u")
 sources/4 = SubResource("TileSetAtlasSource_jkv2x")
 
 [sub_resource type="Curve" id="Curve_o6xl0"]
-_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.08737864, 0.47191018), 0.0, 0.0, 0, 0, Vector2(0.7669903, 0.61797756), 0.0, 0.0, 0, 0, Vector2(1, 1), -0.08789659, 0.0, 0, 0]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.15760869, 0.23595512), 0.0, 0.0, 0, 0, Vector2(0.8913044, 0.3820225), 0.0, 0.0, 0, 0, Vector2(1, 0.59550565), -0.08789659, 0.0, 0, 0]
 point_count = 4
 
 [sub_resource type="Gradient" id="Gradient_tipki"]
@@ -85,7 +85,7 @@ tile_set = SubResource("TileSet_2cus8")
 
 [node name="Trail" type="Line2D" parent="." unique_id=1191032576]
 top_level = true
-width = 75.0
+width = 65.0
 width_curve = SubResource("Curve_o6xl0")
 gradient = SubResource("Gradient_tipki")
 joint_mode = 2

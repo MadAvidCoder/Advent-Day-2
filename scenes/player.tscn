@@ -1,20 +1,15 @@
 [gd_scene format=3 uid="uid://tkhtbo5b1fg6"]
 
 [ext_resource type="Script" uid="uid://cigpyh1gfpva4" path="res://scripts/player.gd" id="1_g2els"]
-[ext_resource type="Texture2D" uid="uid://btopeeuo3b5wv" path="res://icon.svg" id="2_qhqgy"]
-
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_2cus8"]
-size = Vector2(112, 118)
+[ext_resource type="Texture2D" uid="uid://c8v4umwvkghfv" path="res://assets/sprite.png" id="2_g2els"]
 
 [node name="Player" type="CharacterBody2D" unique_id=255188204]
 motion_mode = 1
 script = ExtResource("1_g2els")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1074410624]
-texture = ExtResource("2_qhqgy")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1275741362]
-shape = SubResource("RectangleShape2D_2cus8")
+scale = Vector2(1.33, 1.33)
+texture = ExtResource("2_g2els")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=970390705]
 offset = Vector2(300, 0)
@@ -24,5 +19,9 @@ limit_bottom = 640
 [node name="Timer" type="Timer" parent="." unique_id=1039684542]
 wait_time = 4.9
 one_shot = true
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=144960108]
+scale = Vector2(1.33, 1.33)
+polygon = PackedVector2Array(-45, -15, -41, -18, -20, -37, -13, -36, 8, -27, 17, -22, 23, -12, 26, -6, 35, 18, 37, 31, 10, 34, 6, 36, -29, 36, -30, 17, -26, 13, -25, -16, -26, -23, -34, -22, -39, -12, -43, -9, -46, -13)
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
